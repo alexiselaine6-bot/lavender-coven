@@ -1,0 +1,88 @@
+/* ============================================================
+   LAVENDER COVEN — a soft witchy theme for Idle Game Maker
+   Palette by Alexis (made with her own palette tool 🔮)
+   ------------------------------------------------------------
+   Recolor the whole game by editing the variables in :root.
+   Everything else pulls from these. Commit + reload.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+	--bg-top:      #F0D8FF;   /* Thistle — top of background        */
+	--bg-bottom:   #E5DCFF;   /* Lavender — bottom of background    */
+	--card:        rgba(255,255,255,0.75); /* card fill             */
+	--card-hover:  rgba(255,255,255,0.95); /* card fill, hover      */
+	--border:      #AB87CF;   /* Wisteria — card outlines           */
+	--accent:      #7F80CF;   /* Cornflower Blue — titles/headings  */
+	--header-fill: rgba(167,108,207,0.22); /* Amethyst, translucent */
+	--text:        #3a2b5c;   /* deep purple, kept for readability  */
+	--bar-a:       #AB87CF;   /* Wisteria — resource bar (left)     */
+	--bar-b:       #A76ACF;   /* Amethyst — resource bar (right)    */
+	--good:        #45b06a;   /* "can afford" cost color            */
+	--bad:         #d4667f;   /* "can't afford" cost color          */
+	--radius:      12px;      /* corner roundness                   */
+}
+
+/* ---- base ---- */
+#game {
+	background : linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+	font-family: 'Quicksand', sans-serif;
+	font-size  : 13px;
+	color      : var(--text);
+	text-shadow: none;
+}
+
+/* ---- layout (keeps the engine's positioning intact) ---- */
+.box { text-align:center; padding:0; box-shadow:none; }
+#box-main { left:0; top:0; bottom:0; overflow:hidden; width:60%; position:absolute; }
+#box-res.fullWidth { width:100%; top:5%; height:5%; min-height:32px; z-index:100; position:absolute; }
+#box-buttons { top:0; right:0; bottom:0; left:0; position:absolute; }
+#box-store { right:0; top:0; bottom:0; width:40%; position:absolute; }
+#box-buildings, #box-upgrades { top:0; bottom:0; width:50%; right:0; overflow-x:hidden; overflow-y:scroll; padding-bottom:48px; position:absolute; }
+#box-buildings { right:50%; }
+#box-buildings > .box-header { padding-bottom:16px; }
+#bulkDisplay { margin:-20px 24px 6px 24px; border:none; background:transparent; }
+
+/* ---- cards (buildings, upgrades, headers) ---- */
+.thing, .box-header, .box-footer, .box-bit {
+	background   : var(--card);
+	border       : 1px solid var(--border);
+	border-radius: var(--radius);
+	margin       : 4px;
+	box-shadow   : 0 2px 6px rgba(90,60,140,0.12);
+}
+.thing { display:inline-block; padding:0; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.thing:hover { background:var(--card-hover); box-shadow:0 4px 12px rgba(120,80,180,0.28); transform:translateY(-1px); }
+.thing:active { opacity:0.6; transform:translateY(0); }
+.building { display:block; margin-right:0; font-size:14px; }
+
+/* ---- headers + titles ---- */
+.box-header { margin-bottom:6px; background:var(--header-fill); }
+.box-footer { margin-top:6px; }
+.title { text-decoration:none; font-family:'Comfortaa', cursive; font-weight:700; color:var(--accent); letter-spacing:0.5px; }
+.listing { font-weight:normal; }
+
+/* ---- the big click button ---- */
+.button { border-radius:16px; }
+.button > .thing-text { text-decoration:none; font-family:'Comfortaa', cursive; font-weight:700; color:var(--accent); }
+.button:hover { box-shadow:0 0 16px rgba(150,110,220,0.5); }
+
+/* ---- resource bar across the top ---- */
+.fullWidth, .fullWidth:hover { background:linear-gradient(90deg, var(--bar-a), var(--bar-b)); color:#fff; box-shadow:none; }
+#game .fullWidth { height:auto; min-height:auto; }
+.fullWidth { display:block; margin-left:0; margin-right:0; z-index:10; }
+.fullWidth:before, .fullWidth:after { content:''; height:1px; background:rgba(255,255,255,0.6); position:absolute; left:0; right:0; z-index:-1; }
+.fullWidth:before { top:-1px; }
+.fullWidth:after { bottom:-1px; }
+.fullWidth .thing-icon { margin-top:-10px; margin-bottom:-10px; }
+.fullWidth .thing-text { margin-top:-4px; margin-bottom:-4px; }
+
+/* ---- states ---- */
+.thing.cantAfford { opacity:0.55; }
+.upgrade.cantAfford { border:none; }
+.upgrade.owned, .achiev.owned { box-shadow:0 0 0 2px var(--accent) inset; }
+.thing-costs { font-weight:700; text-shadow:none; }
+.cost.hasEnough { color:var(--good); }
+.cost.notEnough { color:var(--bad); }
+#game.filtersOn .thing-icon { filter: drop-shadow(3px 3px 1px rgba(90,60,140,0.4)); }
