@@ -1,88 +1,228 @@
 /* ============================================================
    LAVENDER COVEN — a soft witchy theme for Idle Game Maker
-   Palette by Alexis (made with her own palette tool 🔮)
+   Palette by Alexis (made with her own palette tool)
    ------------------------------------------------------------
    Recolor the whole game by editing the variables in :root.
    Everything else pulls from these. Commit + reload.
+
+   v0.2 — fixed the black background. The old file painted the
+   gradient onto #game only; the engine puts its own background
+   on the elements above it, so nothing lavender ever showed and
+   the translucent cards sat on black. Now html, body, #wrapper
+   and #game all get painted, with !important so the engine's
+   inline "background:" setting can't win.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap');
 
 :root {
 	--bg-top:      #F0D8FF;   /* Thistle — top of background        */
+	--bg-mid:      #EADCFF;   /* midpoint, keeps the fade soft      */
 	--bg-bottom:   #E5DCFF;   /* Lavender — bottom of background    */
-	--card:        rgba(255,255,255,0.75); /* card fill             */
-	--card-hover:  rgba(255,255,255,0.95); /* card fill, hover      */
+	--card:        rgba(255,255,255,0.78); /* card fill             */
+	--card-hover:  rgba(255,255,255,0.97); /* card fill, hover      */
 	--border:      #AB87CF;   /* Wisteria — card outlines           */
+	--border-soft: #CBB3E6;   /* lighter outline for quiet things   */
 	--accent:      #7F80CF;   /* Cornflower Blue — titles/headings  */
+	--accent-deep: #6A5BA8;   /* darker accent for small text       */
 	--header-fill: rgba(167,108,207,0.22); /* Amethyst, translucent */
 	--text:        #3a2b5c;   /* deep purple, kept for readability  */
+	--text-soft:   #6b5a8c;   /* secondary text                     */
 	--bar-a:       #AB87CF;   /* Wisteria — resource bar (left)     */
 	--bar-b:       #A76ACF;   /* Amethyst — resource bar (right)    */
-	--good:        #45b06a;   /* "can afford" cost color            */
-	--bad:         #d4667f;   /* "can't afford" cost color          */
-	--radius:      12px;      /* corner roundness                   */
+	--good:        #3f9c62;   /* "can afford" cost color            */
+	--bad:         #c4566f;   /* "can't afford" cost color          */
+	--glow:        rgba(167,106,207,0.45);
+	--radius:      14px;      /* corner roundness                   */
 }
 
-/* ---- base ---- */
-#game {
-	background : linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+/* ============================================================
+   BACKGROUND — painted on every layer so nothing shows black
+   ============================================================ */
+html, body {
+	background: var(--bg-bottom) !important;
+	margin: 0;
+	padding: 0;
+}
+
+#wrapper, #game {
+	background: linear-gradient(160deg,
+		var(--bg-top)    0%,
+		var(--bg-mid)   45%,
+		var(--bg-bottom) 100%) !important;
+	background-attachment: fixed !important;
 	font-family: 'Quicksand', sans-serif;
 	font-size  : 13px;
 	color      : var(--text);
 	text-shadow: none;
 }
 
-/* ---- layout (keeps the engine's positioning intact) ---- */
-.box { text-align:center; padding:0; box-shadow:none; }
-#box-main { left:0; top:0; bottom:0; overflow:hidden; width:60%; position:absolute; }
-#box-res.fullWidth { width:100%; top:5%; height:5%; min-height:32px; z-index:100; position:absolute; }
-#box-buttons { top:0; right:0; bottom:0; left:0; position:absolute; }
-#box-store { right:0; top:0; bottom:0; width:40%; position:absolute; }
-#box-buildings, #box-upgrades { top:0; bottom:0; width:50%; right:0; overflow-x:hidden; overflow-y:scroll; padding-bottom:48px; position:absolute; }
+/* a soft wash of light in the top corners, purely decorative */
+#game:before {
+	content: '';
+	position: absolute;
+	left: 0; right: 0; top: 0; height: 55%;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 12% 0%,  rgba(255,255,255,0.55), transparent 45%),
+		radial-gradient(circle at 88% 6%,  rgba(255,235,255,0.45), transparent 45%);
+	z-index: 0;
+}
+
+/* ============================================================
+   LAYOUT — keeps the engine's positioning, in px not %
+   (percentage heights collapse when the parent has no height,
+    which is what made the old resource bar sit oddly)
+   ============================================================ */
+.box { text-align:center; padding:0; box-shadow:none; background:transparent; }
+
+#box-main   { position:absolute; left:0; top:0; bottom:0; width:60%; overflow:hidden; z-index:1; }
+#box-store  { position:absolute; right:0; top:0; bottom:0; width:40%; z-index:1; }
+#box-buttons{ position:absolute; top:0; right:0; bottom:0; left:0; }
+
+#box-res.fullWidth {
+	position:absolute; left:0; width:100%;
+	top:46px; height:auto; min-height:34px;
+	z-index:100;
+}
+
+#box-buildings, #box-upgrades {
+	position:absolute; top:0; bottom:0; width:50%; right:0;
+	overflow-x:hidden; overflow-y:auto;
+	padding-bottom:48px;
+}
 #box-buildings { right:50%; }
 #box-buildings > .box-header { padding-bottom:16px; }
-#bulkDisplay { margin:-20px 24px 6px 24px; border:none; background:transparent; }
 
-/* ---- cards (buildings, upgrades, headers) ---- */
+#bulkDisplay { margin:-20px 24px 6px 24px; border:none; background:transparent; color:var(--accent-deep); font-weight:600; }
+
+/* prettier scrollbars in the store columns */
+#box-buildings::-webkit-scrollbar, #box-upgrades::-webkit-scrollbar { width:10px; }
+#box-buildings::-webkit-scrollbar-track, #box-upgrades::-webkit-scrollbar-track { background:transparent; }
+#box-buildings::-webkit-scrollbar-thumb, #box-upgrades::-webkit-scrollbar-thumb {
+	background: var(--border-soft); border-radius:8px; border:2px solid transparent; background-clip:content-box;
+}
+#box-buildings::-webkit-scrollbar-thumb:hover, #box-upgrades::-webkit-scrollbar-thumb:hover { background:var(--border); background-clip:content-box; }
+
+/* ============================================================
+   CARDS — buildings, upgrades, headers
+   ============================================================ */
 .thing, .box-header, .box-footer, .box-bit {
 	background   : var(--card);
 	border       : 1px solid var(--border);
 	border-radius: var(--radius);
 	margin       : 4px;
 	box-shadow   : 0 2px 6px rgba(90,60,140,0.12);
+	position     : relative;
+	z-index      : 2;
 }
-.thing { display:inline-block; padding:0; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
-.thing:hover { background:var(--card-hover); box-shadow:0 4px 12px rgba(120,80,180,0.28); transform:translateY(-1px); }
-.thing:active { opacity:0.6; transform:translateY(0); }
+
+.thing {
+	display:inline-block; padding:0; cursor:pointer;
+	transition: transform .13s ease, box-shadow .13s ease, background .13s ease, border-color .13s ease;
+}
+.thing:hover {
+	background: var(--card-hover);
+	border-color: var(--bar-b);
+	box-shadow: 0 5px 14px var(--glow);
+	transform: translateY(-2px);
+}
+.thing:active { opacity:0.65; transform:translateY(0) scale(0.99); }
+
 .building { display:block; margin-right:0; font-size:14px; }
 
-/* ---- headers + titles ---- */
-.box-header { margin-bottom:6px; background:var(--header-fill); }
+/* ============================================================
+   HEADERS + TITLES
+   ============================================================ */
+.box-header {
+	margin-bottom:6px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.55), var(--header-fill));
+	border-color: var(--border);
+}
 .box-footer { margin-top:6px; }
-.title { text-decoration:none; font-family:'Comfortaa', cursive; font-weight:700; color:var(--accent); letter-spacing:0.5px; }
-.listing { font-weight:normal; }
 
-/* ---- the big click button ---- */
-.button { border-radius:16px; }
-.button > .thing-text { text-decoration:none; font-family:'Comfortaa', cursive; font-weight:700; color:var(--accent); }
-.button:hover { box-shadow:0 0 16px rgba(150,110,220,0.5); }
+.title {
+	text-decoration:none;
+	font-family:'Comfortaa', cursive; font-weight:700;
+	color:var(--accent); letter-spacing:0.5px;
+}
+.listing { font-weight:normal; color:var(--text-soft); }
 
-/* ---- resource bar across the top ---- */
-.fullWidth, .fullWidth:hover { background:linear-gradient(90deg, var(--bar-a), var(--bar-b)); color:#fff; box-shadow:none; }
+/* ============================================================
+   THE BIG CLICK BUTTON
+   ============================================================ */
+.button {
+	border-radius: 22px;
+	background: linear-gradient(160deg, rgba(255,255,255,0.92), rgba(240,216,255,0.92));
+	border: 2px solid var(--border);
+	box-shadow: 0 4px 14px rgba(120,80,180,0.20);
+	animation: coven-float 4.5s ease-in-out infinite;
+}
+.button > .thing-text {
+	text-decoration:none;
+	font-family:'Comfortaa', cursive; font-weight:700;
+	color:var(--accent); font-size:15px;
+}
+.button:hover {
+	box-shadow: 0 0 26px var(--glow), 0 4px 16px rgba(120,80,180,0.28);
+	border-color: var(--bar-b);
+}
+.button:active { transform: scale(0.97); }
+
+@keyframes coven-float {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-4px); }
+}
+
+/* ============================================================
+   RESOURCE BAR ACROSS THE TOP
+   ============================================================ */
+.fullWidth, .fullWidth:hover {
+	background: linear-gradient(90deg, var(--bar-a), var(--bar-b)) !important;
+	color:#fff;
+	box-shadow: 0 2px 10px rgba(120,80,180,0.30);
+	border: none;
+	border-radius: 0;
+}
 #game .fullWidth { height:auto; min-height:auto; }
 .fullWidth { display:block; margin-left:0; margin-right:0; z-index:10; }
-.fullWidth:before, .fullWidth:after { content:''; height:1px; background:rgba(255,255,255,0.6); position:absolute; left:0; right:0; z-index:-1; }
-.fullWidth:before { top:-1px; }
-.fullWidth:after { bottom:-1px; }
+.fullWidth .thing-text {
+	margin-top:-4px; margin-bottom:-4px;
+	font-family:'Comfortaa', cursive; font-weight:700;
+	text-shadow: 0 1px 2px rgba(80,40,120,0.45);
+}
 .fullWidth .thing-icon { margin-top:-10px; margin-bottom:-10px; }
-.fullWidth .thing-text { margin-top:-4px; margin-bottom:-4px; }
 
-/* ---- states ---- */
-.thing.cantAfford { opacity:0.55; }
-.upgrade.cantAfford { border:none; }
-.upgrade.owned, .achiev.owned { box-shadow:0 0 0 2px var(--accent) inset; }
+/* ============================================================
+   STATES
+   ============================================================ */
+.thing.cantAfford { opacity:0.5; }
+.thing.cantAfford:hover { transform:none; box-shadow:0 2px 6px rgba(90,60,140,0.12); }
+.upgrade.cantAfford { border:1px solid var(--border-soft); }
+
+.upgrade.owned, .achiev.owned {
+	box-shadow: 0 0 0 2px var(--accent) inset, 0 2px 8px var(--glow);
+	background: linear-gradient(160deg, rgba(255,255,255,0.95), rgba(226,214,255,0.95));
+}
+
 .thing-costs { font-weight:700; text-shadow:none; }
-.cost.hasEnough { color:var(--good); }
-.cost.notEnough { color:var(--bad); }
-#game.filtersOn .thing-icon { filter: drop-shadow(3px 3px 1px rgba(90,60,140,0.4)); }
+.cost.hasEnough { color: var(--good); }
+.cost.notEnough { color: var(--bad); }
+
+#game.filtersOn .thing-icon { filter: drop-shadow(2px 3px 1px rgba(90,60,140,0.35)); }
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+#tooltip, .tooltip {
+	background: linear-gradient(160deg, #FFFDFF, #F3E8FF) !important;
+	border: 2px solid var(--border) !important;
+	border-radius: var(--radius) !important;
+	box-shadow: 0 8px 24px rgba(90,60,140,0.30) !important;
+	color: var(--text) !important;
+	font-family: 'Quicksand', sans-serif !important;
+	text-shadow: none !important;
+	padding: 10px 12px !important;
+}
+#tooltip .title, .tooltip .title { color: var(--accent); }
+#tooltip b, .tooltip b { color: var(--accent-deep); }

@@ -3,14 +3,15 @@ Let's make a game!
 	by:Alexis
 	desc:A cozy witchy idle game about growing lavender, hoarding crystals, and collecting cats.<//>Tend your enchanted garden and shoot for the stars.
 	created:26/8/2026
-	version:0.1
+	updated:26/8/2026
+	version:0.2
 
 Settings
-	background:#c9b8e8
+	background:#E5DCFF
 	building cost increase:115%
 	building cost refund:50%
+	spritesheet:coven, 48 by 48, https://cdn.jsdelivr.net/gh/alexiselaine6-bot/lavender-coven@main/lavender-icons.png
 	stylesheet:https://cdn.jsdelivr.net/gh/alexiselaine6-bot/lavender-coven@main/lavender.css
-
 
 Layout
 	use default
@@ -20,6 +21,7 @@ Buttons
 	*bloom
 		name:Enchanted Bloom
 		desc:The heart of your garden. Click to gather lavender.<//>It grows stronger the more your coven tends it.
+		icon:coven[3,0]
 		on click:yield 1 lavender
 
 
@@ -27,16 +29,19 @@ Resources
 	*lavender
 		name:Lavender
 		desc:Fragrant purple sprigs, the lifeblood of the coven.
+		icon:coven[0,0]
 		show earned
 
 	*crystal|crystals
 		name:Crystal|Crystals
 		desc:Softly humming stones full of quiet power.
+		icon:coven[1,0]
 		hidden when 0
 
 	*stardust
 		name:Stardust
 		desc:Glittering dust gathered from behind the veil of night.
+		icon:coven[2,0]
 		hidden when 0
 
 
@@ -47,6 +52,7 @@ Buildings
 	*sprout|sprouts
 		name:Sprout|Sprouts
 		desc:A hopeful little seedling poking through the soil.<//><b>Effect:</b><.>Produces 0.1 lavender/second.
+		icon:coven[4,0]
 		cost:15 lavender
 		on tick:yield 0.1 lavender
 		unlocked
@@ -54,6 +60,7 @@ Buildings
 	*bush|bushes
 		name:Lavender Bush|Lavender Bushes
 		desc:A full, fragrant bush buzzing with drowsy bees.<//><b>Effect:</b><.>Produces 1 lavender/second.
+		icon:coven[5,0]
 		cost:100 lavender
 		on tick:yield 1 lavender
 		unlocked
@@ -61,13 +68,23 @@ Buildings
 	*cat|cats
 		name:Familiar Cat|Familiar Cats
 		desc:A witch's best friend. Naps in the flowerbeds and radiates good vibes.<//><b>Effect:</b><.>Produces 8 lavender/second.
+		icon:coven[6,0]
 		cost:1100 lavender
 		on tick:yield 8 lavender
 		req:250 lavender:earned
 
+	*beeskep|beeskeps
+		name:Bee Skep|Bee Skeps
+		desc:A woven straw hive humming with sleepy, sun-drunk bees.<//><b>Effect:</b><.>Produces 30 lavender/second.
+		icon:coven[6,1]
+		cost:6000 lavender
+		on tick:yield 30 lavender
+		req:1500 lavender:earned
+
 	*crystalcluster|crystalclusters
 		name:Crystal Cluster|Crystal Clusters
 		desc:Slowly condenses ambient magic into solid crystal.<//><b>Effect:</b><.>Produces 0.5 crystals/second.
+		icon:coven[7,0]
 		cost:12000 lavender
 		on tick:yield 0.5 crystals
 		req:3000 lavender:earned
@@ -75,6 +92,7 @@ Buildings
 	*herbwitch|herbwitches
 		name:Herb Witch|Herb Witches
 		desc:A kindly hedgewitch who tends the garden and mutters to the plants.<//><b>Effect:</b><.>Produces 260 lavender/second.
+		icon:coven[0,1]
 		cost:130000 lavender
 		on tick:yield 260 lavender
 		req:40000 lavender:earned
@@ -82,20 +100,23 @@ Buildings
 	*greenhouse|greenhouses
 		name:Greenhouse|Greenhouses
 		desc:Glass walls thick with condensation and the smell of green, growing things.<//><b>Effect:</b><.>Produces 1,400 lavender/second.
+		icon:coven[1,1]
 		cost:1400000 lavender
 		on tick:yield 1400 lavender
 		req:500000 lavender:earned
 
-	*moonaltar|moonaltars
-		name:Moon Altar|Moon Altars
-		desc:A moonlit shrine that draws stardust down out of the night sky.<//><b>Effect:</b><.>Produces 0.2 stardust/second.
-		cost:40 crystals
-		on tick:yield 0.2 stardust
-		req:15 crystals
+	*cauldron|cauldrons
+		name:Bubbling Cauldron|Bubbling Cauldrons
+		desc:Something violet simmers away in here. Best not to ask what.<//><b>Effect:</b><.>Produces 3 crystals/second.
+		icon:coven[7,1]
+		cost:8000000 lavender
+		on tick:yield 3 crystals
+		req:2000000 lavender:earned
 
 	*toadstoolring|toadstoolrings
 		name:Toadstool Ring|Toadstool Rings
 		desc:A fairy ring of spotted mushrooms. Do not step inside. (Okay, maybe once.)<//><b>Effect:</b><.>Produces 7,800 lavender/second.
+		icon:coven[3,1]
 		cost:20000000 lavender
 		on tick:yield 7800 lavender
 		req:6000000 lavender:earned
@@ -103,13 +124,55 @@ Buildings
 	*grove|groves
 		name:Enchanted Grove|Enchanted Groves
 		desc:An ancient stand of trees where the veil grows thin.<//><b>Effect:</b><.>Produces 44,000 lavender/second.
+		icon:coven[4,1]
 		cost:330000000 lavender
 		on tick:yield 44000 lavender
 		req:100000000 lavender:earned
 
+	*mothlantern|mothlanterns
+		name:Moth Lantern|Moth Lanterns
+		desc:A soft golden light that draws pale moths out of the dark. They carry pollen you cannot see.<//><b>Effect:</b><.>Produces 260,000 lavender/second.
+		icon:coven[0,2]
+		cost:5100000000 lavender
+		on tick:yield 260000 lavender
+		req:1500000000 lavender:earned
+
+	*well|wells
+		name:Wishing Well|Wishing Wells
+		desc:Every coin dropped in comes back as something that grows.<//><b>Effect:</b><.>Produces 1,600,000 lavender/second.
+		icon:coven[1,2]
+		cost:75000000000 lavender
+		on tick:yield 1600000 lavender
+		req:20000000000 lavender:earned
+
+	*owl|owls
+		name:Owl Familiar|Owl Familiars
+		desc:Keeps the night watch and judges your life choices in perfect silence.<//><b>Effect:</b><.>Produces 10,000,000 lavender/second.
+		icon:coven[2,2]
+		cost:1000000000000 lavender
+		on tick:yield 10000000 lavender
+		req:300000000000 lavender:earned
+
+	*shelf|shelves
+		name:Apothecary Shelf|Apothecary Shelves
+		desc:Rows and rows of labelled jars. You know where everything is. Mostly.<//><b>Effect:</b><.>Produces 65,000,000 lavender/second.
+		icon:coven[3,2]
+		cost:14000000000000 lavender
+		on tick:yield 65000000 lavender
+		req:4000000000000 lavender:earned
+
+	*moonaltar|moonaltars
+		name:Moon Altar|Moon Altars
+		desc:A moonlit shrine that draws stardust down out of the night sky.<//><b>Effect:</b><.>Produces 0.2 stardust/second.
+		icon:coven[2,1]
+		cost:40 crystals
+		on tick:yield 0.2 stardust
+		req:15 crystals
+
 	*stargarden|stargardens
 		name:Star Garden|Star Gardens
 		desc:A garden that blooms with actual starlight. Impossibly beautiful.<//><b>Effect:</b><.>Produces 3 stardust and 500,000 lavender/second.
+		icon:coven[5,1]
 		cost:150 crystals
 		on tick:yield 3 stardust
 		on tick:yield 500000 lavender
@@ -123,6 +186,7 @@ Upgrades
 	*greenThumb
 		name:Green Thumb
 		desc:Your touch coaxes twice as much lavender from every bloom.<//><b>Effect:</b><.>lavender/click x2
+		icon:coven[6,2]
 		cost:100 lavender
 		passive:multiply lavender yield of bloom by 2
 		req:50 lavender:earned
@@ -130,6 +194,7 @@ Upgrades
 	*silverShears
 		name:Silver Shears
 		desc:Blessed shears make every snip count double.<//><b>Effect:</b><.>lavender/click x2
+		icon:coven[5,2]
 		cost:1000 lavender
 		passive:multiply lavender yield of bloom by 2
 		req:500 lavender:earned
@@ -137,6 +202,7 @@ Upgrades
 	*mossyGloves
 		name:Mossy Gloves
 		desc:Soft, enchanted gloves. Clicking has never felt so nice.<//><b>Effect:</b><.>lavender/click x2
+		icon:coven[6,2]
 		cost:25000 lavender
 		passive:multiply lavender yield of bloom by 2
 		req:10000 lavender:earned
@@ -144,13 +210,31 @@ Upgrades
 	*moonlitFingertips
 		name:Moonlit Fingertips
 		desc:Your fingertips glow faintly. Blooms yield twice over.<//><b>Effect:</b><.>lavender/click x2
+		icon:coven[0,3]
 		cost:5000000 lavender
 		passive:multiply lavender yield of bloom by 2
 		req:1000000 lavender:earned
 
+	*starlitTouch
+		name:Starlit Touch
+		desc:Something old and bright has taken an interest in your hands.<//><b>Effect:</b><.>lavender/click x2
+		icon:coven[3,3]
+		cost:500000000 lavender
+		passive:multiply lavender yield of bloom by 2
+		req:100000000 lavender:earned
+
+	*covensBlessing
+		name:Coven's Blessing
+		desc:Thirteen voices say your name at once. Every bloom answers.<//><b>Effect:</b><.>lavender/click x3
+		icon:coven[7,3]
+		cost:50 stardust
+		passive:multiply lavender yield of bloom by 3
+		req:25 stardust
+
 	*richSoil
 		name:Rich Soil
 		desc:Dark, crumbly, perfect.<//><b>Effect:</b><.>sprout production x2
+		icon:coven[7,2]
 		cost:500 lavender
 		passive:multiply yield of sprout by 2
 		req:10 sprouts
@@ -158,6 +242,7 @@ Upgrades
 	*pruningRitual
 		name:Pruning Ritual
 		desc:A little moonlit pruning goes a long way.<//><b>Effect:</b><.>bush production x2
+		icon:coven[5,3]
 		cost:5000 lavender
 		passive:multiply yield of bush by 2
 		req:10 bushes
@@ -165,6 +250,7 @@ Upgrades
 	*warmSunbeams
 		name:Warm Sunbeams
 		desc:Sun-warmed cats are happy cats.<//><b>Effect:</b><.>familiar production x2
+		icon:coven[1,3]
 		cost:20000 lavender
 		passive:multiply yield of cat by 2
 		req:5 cats
@@ -172,6 +258,7 @@ Upgrades
 	*endlessNaps
 		name:Endless Naps
 		desc:Well-rested familiars radiate twice the magic.<//><b>Effect:</b><.>familiar production x2
+		icon:coven[4,3]
 		cost:500000 lavender
 		passive:multiply yield of cat by 2
 		req:25 cats
@@ -179,13 +266,31 @@ Upgrades
 	*purrResonance
 		name:Purr Resonance
 		desc:The collective purring of the coven resonates with the crystals themselves.<//><b>Effect:</b><.>familiar production x2
+		icon:coven[4,3]
 		cost:50 crystals
 		passive:multiply yield of cat by 2
 		req:50 cats
 
+	*honeyedAir
+		name:Honeyed Air
+		desc:The whole garden smells like warm honey. The bees work twice as hard.<//><b>Effect:</b><.>bee skep production x2
+		icon:coven[6,1]
+		cost:60000 lavender
+		passive:multiply yield of beeskep by 2
+		req:10 beeskeps
+
+	*queensBlessing
+		name:The Queen's Blessing
+		desc:She has decided she likes you. This is a very big deal.<//><b>Effect:</b><.>bee skep production x2
+		icon:coven[5,4]
+		cost:3000000 lavender
+		passive:multiply yield of beeskep by 2
+		req:25 beeskeps
+
 	*facetedGrowth
 		name:Faceted Growth
 		desc:Better technique doubles crystal formation.<//><b>Effect:</b><.>crystal cluster production x2
+		icon:coven[1,0]
 		cost:100000 lavender
 		passive:multiply yield of crystalcluster by 2
 		req:5 crystalclusters
@@ -193,6 +298,7 @@ Upgrades
 	*grimoireStudy
 		name:Grimoire Study
 		desc:Your witches study late into the night.<//><b>Effect:</b><.>herb witch production x2
+		icon:coven[2,3]
 		cost:3000000 lavender
 		passive:multiply yield of herbwitch by 2
 		req:10 herbwitches
@@ -200,13 +306,87 @@ Upgrades
 	*glassAndSunlight
 		name:Glass & Sunlight
 		desc:Cleaner glass, brighter light, bigger harvest.<//><b>Effect:</b><.>greenhouse production x2
+		icon:coven[1,1]
 		cost:30000000 lavender
 		passive:multiply yield of greenhouse by 2
 		req:10 greenhouses
 
+	*bubblingBrew
+		name:Double, Double
+		desc:Toil and trouble, and considerably more crystal.<//><b>Effect:</b><.>cauldron production x2
+		icon:coven[7,1]
+		cost:80000000 lavender
+		passive:multiply yield of cauldron by 2
+		req:10 cauldrons
+
+	*ringDancing
+		name:Ring Dancing
+		desc:You stepped inside after all. Worth it.<//><b>Effect:</b><.>toadstool ring production x2
+		icon:coven[4,4]
+		cost:400000000 lavender
+		passive:multiply yield of toadstoolring by 2
+		req:10 toadstoolrings
+
+	*deepRoots
+		name:Deep Roots
+		desc:The groves have been talking to each other underground this whole time.<//><b>Effect:</b><.>grove production x2
+		icon:coven[6,4]
+		cost:7000000000 lavender
+		passive:multiply yield of grove by 2
+		req:10 groves
+
+	*lanternMoths
+		name:Lantern Moths
+		desc:Word has spread among the moths. The lights are never empty now.<//><b>Effect:</b><.>moth lantern production x2
+		icon:coven[3,4]
+		cost:100000000000 lavender
+		passive:multiply yield of mothlantern by 2
+		req:10 mothlanterns
+
+	*coinsInTheWater
+		name:Coins in the Water
+		desc:Someone has been wishing very hard, very often.<//><b>Effect:</b><.>wishing well production x2
+		icon:coven[2,4]
+		cost:1500000000000 lavender
+		passive:multiply yield of well by 2
+		req:10 wells
+
+	*nocturnalWisdom
+		name:Nocturnal Wisdom
+		desc:The owls have reached a consensus. They will not tell you what it is.<//><b>Effect:</b><.>owl familiar production x2
+		icon:coven[2,2]
+		cost:20000000000000 lavender
+		passive:multiply yield of owl by 2
+		req:10 owls
+
+	*neatlyLabelled
+		name:Neatly Labelled
+		desc:Every jar, every lid, every date. The relief is physical.<//><b>Effect:</b><.>apothecary shelf production x2
+		icon:coven[3,2]
+		cost:200000000000000 lavender
+		passive:multiply yield of shelf by 2
+		req:10 shelves
+
+	*silverMoonlight
+		name:Silver Moonlight
+		desc:A clearer sky means a richer harvest of dust.<//><b>Effect:</b><.>moon altar production x2
+		icon:coven[7,4]
+		cost:120 crystals
+		passive:multiply yield of moonaltar by 2
+		req:10 moonaltars
+
+	*starlitBeds
+		name:Starlit Beds
+		desc:You have learned which stars like to be planted next to which.<//><b>Effect:</b><.>star garden production x2
+		icon:coven[5,1]
+		cost:400 crystals
+		passive:multiply yield of stargarden by 2
+		req:25 stargardens
+
 	*lavenderFields
 		name:Lavender Fields Forever
 		desc:The whole garden hums a little louder.<//><b>Effect:</b><.>all lavender production +50%
+		icon:coven[5,0]
 		cost:2000000 lavender
 		passive:multiply yield of lavender by 1.5
 		req:500000 lavender:earned
@@ -214,6 +394,7 @@ Upgrades
 	*crystalResonance
 		name:Crystal Resonance
 		desc:Every crystal sings in harmony.<//><b>Effect:</b><.>all crystal production x2
+		icon:coven[7,0]
 		cost:200 crystals
 		passive:multiply yield of crystals by 2
 		req:100 crystals
@@ -221,9 +402,18 @@ Upgrades
 	*cosmicBlessing
 		name:Cosmic Blessing
 		desc:The stars smile on your garden.<//><b>Effect:</b><.>all lavender production x3
+		icon:coven[2,0]
 		cost:20 stardust
 		passive:multiply yield of lavender by 3
 		req:10 stardust
+
+	*veilThinning
+		name:The Veil Thins
+		desc:It is getting harder to tell where your garden ends and the other place begins. You have stopped minding.<//><b>Effect:</b><.>all lavender production x5
+		icon:coven[6,3]
+		cost:100 stardust
+		passive:multiply yield of lavender by 5
+		req:60 stardust
 
 
 Achievements
@@ -233,69 +423,149 @@ Achievements
 	*achFirst
 		name:Sprouting
 		desc:Grow your very first sprig of lavender.
+		icon:coven[4,0]
 		req:1 lavender
 
 	*achLavK
 		name:Fragrant
 		desc:Have <b>1,000</b> lavender. The whole cottage smells divine.
+		icon:coven[0,0]
 		req:1000 lavender
 
 	*achLavM
 		name:Lavender Baroness
 		desc:Have <b>1,000,000</b> lavender. The coven prospers.
+		icon:coven[1,4]
 		req:1000000 lavender
 
 	*achLavB
 		name:Purple Reign
 		desc:Have <b>1,000,000,000</b> lavender. You ARE the lavender now.
+		icon:coven[0,4]
 		req:1000000000 lavender
+
+	*achLavT
+		name:Endless Fields
+		desc:Have <b>1,000,000,000,000</b> lavender. The horizon is purple in every direction.
+		icon:coven[6,4]
+		req:1000000000000 lavender
 
 	*achClicks
 		name:Green-Fingered
 		desc:Click the bloom <b>100</b> times.
+		icon:coven[6,2]
 		req:100 bloom clicks
+
+	*achClicksLots
+		name:Devoted
+		desc:Click the bloom <b>1,000</b> times. Your wrist is a small price.
+		icon:coven[7,3]
+		req:1000 bloom clicks
 
 	*achPs
 		name:In Full Bloom
 		desc:Produce <b>1,000</b> lavender per second.
+		icon:coven[5,0]
 		req:1000 lavender per second
+
+	*achPsM
+		name:Overgrown
+		desc:Produce <b>1,000,000</b> lavender per second. It is getting hard to walk through.
+		icon:coven[4,1]
+		req:1000000 lavender per second
 
 	*achBush
 		name:Hedgewitch
 		desc:Have <b>10</b> lavender bushes. A proper little hedge.
+		icon:coven[5,0]
 		req:10 bushes
 
 	*achCat
 		name:Crazy Plant Lady
 		desc:Have <b>10</b> familiars. The council of cats convenes.
+		icon:coven[6,0]
 		req:10 cats
 
 	*achCatLots
 		name:Cat Sanctuary
 		desc:Have <b>50</b> familiars. You are outnumbered and at peace with it.
+		icon:coven[4,3]
 		req:50 cats
+
+	*achBees
+		name:Beekeeper
+		desc:Have <b>25</b> bee skeps. The humming never really stops now.
+		icon:coven[6,1]
+		req:25 beeskeps
 
 	*achCrystal
 		name:Rock Collection
 		desc:Hold your first crystal. It hums softly in your palm.
+		icon:coven[1,0]
 		req:1 crystal
 
 	*achCrystals
 		name:Geode Hoarder
 		desc:Have <b>100</b> crystals. Shiny.
+		icon:coven[7,0]
 		req:100 crystals
+
+	*achCauldron
+		name:Toil and Trouble
+		desc:Have <b>10</b> bubbling cauldrons. The kitchen is unusable.
+		icon:coven[7,1]
+		req:10 cauldrons
 
 	*achAltar
 		name:Moonlit Devotion
 		desc:Raise <b>5</b> moon altars beneath the night sky.
+		icon:coven[7,4]
 		req:5 moonaltars
 
 	*achStar
 		name:Made of Starstuff
 		desc:Gather your first mote of stardust from beyond the veil.
+		icon:coven[2,0]
 		req:1 stardust
+
+	*achStarLots
+		name:Cosmic Hoarder
+		desc:Have <b>100</b> stardust. You could do something terrible with this.
+		icon:coven[3,3]
+		req:100 stardust
 
 	*achGrove
 		name:Deep in the Grove
 		desc:Raise an enchanted grove where the veil runs thin.
+		icon:coven[4,1]
 		req:1 grove
+
+	*achMoth
+		name:Drawn to the Light
+		desc:Have <b>25</b> moth lanterns. The garden glows all night.
+		icon:coven[0,2]
+		req:25 mothlanterns
+
+	*achWell
+		name:Make a Wish
+		desc:Have <b>10</b> wishing wells. Something down there is listening.
+		icon:coven[1,2]
+		req:10 wells
+
+	*achOwl
+		name:Who?
+		desc:Have <b>10</b> owl familiars. They know. They all know.
+		icon:coven[2,2]
+		req:10 owls
+
+	*achShelf
+		name:Well Stocked
+		desc:Have <b>10</b> apothecary shelves. Everything labelled, everything findable.
+		icon:coven[3,2]
+		req:10 shelves
+
+	*achStarGarden
+		name:Gardener of Stars
+		desc:Have <b>10</b> star gardens. You grow constellations now.
+		icon:coven[5,1]
+		req:10 stargardens
