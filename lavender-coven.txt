@@ -9,6 +9,8 @@ Settings
 	background:#c9b8e8
 	building cost increase:115%
 	building cost refund:50%
+	stylesheet:https://cdn.jsdelivr.net/gh/alexiselaine6-bot/lavender-coven@main/lavender.css
+
 
 Layout
 	use default
