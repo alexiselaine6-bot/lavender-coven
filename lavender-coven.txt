@@ -1,297 +1,299 @@
 Let's make a game!
-Lavender Coven
-by Alexis
-version 0.1
-created on 26/8/2026
+	name:Lavender Coven
+	by:Alexis
+	desc:A cozy witchy idle game about growing lavender, hoarding crystals, and collecting cats.<//>Tend your enchanted garden and shoot for the stars.
+	created:26/8/2026
+	version:0.1
 
-Settings :
-prices increase by 115%
-resources are hidden by default
-buildings are hidden by default
-upgrades are hidden by default
-achievements are hidden by default
-background : #c9b8e8
-text color : #2a1f3d
+Settings
+	background:#c9b8e8
+	building cost increase:115%
+	building cost refund:50%
 
-
-Resources :
-
-*lavender
-named Lavender|Lavender
-"Fragrant purple sprigs, the lifeblood of the coven."
-visible
-show 0 digits
-
-*crystals
-named Crystal|Crystals
-"Softly humming stones full of quiet power."
-unlocks at 1 crystals
-show 1 digit
-
-*stardust
-named Stardust|Stardust
-"Glittering dust gathered from behind the veil of night."
-unlocks at 1 stardust
-show 2 digits
+Layout
+	use default
 
 
-Clickables :
-
-*bloom
-named Enchanted Bloom
-"The heart of your garden. Give it a click to gather lavender. It grows stronger the more familiars and witches tend it."
-visible
-gives 1 lavender
-gains 1% per cat
-gains 3% per herbwitch
+Buttons
+	*bloom
+		name:Enchanted Bloom
+		desc:The heart of your garden. Click to gather lavender.<//>It grows stronger the more your coven tends it.
+		on click:yield 1 lavender
 
 
-Buildings :
+Resources
+	*lavender
+		name:Lavender
+		desc:Fragrant purple sprigs, the lifeblood of the coven.
+		show earned
 
-*sprout
-named Sprout|Sprouts
-"A hopeful little seedling poking through the soil."
-visible
-costs 15 lavender
-gives 0.1 lavender
+	*crystal|crystals
+		name:Crystal|Crystals
+		desc:Softly humming stones full of quiet power.
+		hidden when 0
 
-*bush
-named Lavender Bush|Lavender Bushes
-"A full, fragrant bush buzzing with drowsy bees."
-visible
-costs 100 lavender
-gives 1 lavender
-
-*cat
-named Familiar Cat|Familiar Cats
-"A witch's best friend. Naps in the flowerbeds and radiates good vibes."
-unlocks at 250 lavender
-costs 1100 lavender
-gives 8 lavender
-
-*crystalcluster
-named Crystal Cluster|Crystal Clusters
-"A cluster of raw crystals that slowly condense magic into solid form."
-unlocks at 3000 lavender
-costs 12000 lavender
-gives 0.5 crystals
-
-*herbwitch
-named Herb Witch|Herb Witches
-"A kindly hedgewitch who tends the garden and mutters to the plants."
-unlocks at 40000 lavender
-costs 130000 lavender
-gives 260 lavender
-
-*greenhouse
-named Greenhouse|Greenhouses
-"Glass walls thick with condensation and the smell of green, growing things."
-unlocks at 500000 lavender
-costs 1400000 lavender
-gives 1400 lavender
-
-*moonaltar
-named Moon Altar|Moon Altars
-"A moonlit shrine that draws stardust down out of the night sky."
-unlocks at 15 crystals
-costs 40 crystals
-gives 0.2 stardust
-
-*toadstoolring
-named Toadstool Ring|Toadstool Rings
-"A fairy ring of spotted mushrooms. Do not step inside. (Okay, maybe once.)"
-unlocks at 6000000 lavender
-costs 20000000 lavender
-gives 7800 lavender
-
-*grove
-named Enchanted Grove|Enchanted Groves
-"An ancient stand of trees where the veil grows thin."
-unlocks at 100000000 lavender
-costs 330000000 lavender
-gives 44000 lavender
-
-*stargarden
-named Star Garden|Star Gardens
-"A garden that blooms with actual starlight. Impossibly beautiful."
-unlocks at 100 crystals
-costs 150 crystals
-gives 3 stardust, 500000 lavender
+	*stardust
+		name:Stardust
+		desc:Glittering dust gathered from behind the veil of night.
+		hidden when 0
 
 
-Upgrades :
+Buildings
+	*TEMPLATE
+		on click:anim glow
 
-*upThumb
-named Green Thumb
-"Your touch coaxes twice as much lavender from every bloom."
-unlocks at 50 lavender
-costs 100 lavender
-multiplies efficiency of bloom by 200%
+	*sprout|sprouts
+		name:Sprout|Sprouts
+		desc:A hopeful little seedling poking through the soil.<//><b>Effect:</b><.>Produces 0.1 lavender/second.
+		cost:15 lavender
+		on tick:yield 0.1 lavender
+		unlocked
 
-*upShears
-named Silver Shears
-"Blessed shears make every snip count double."
-unlocks at 500 lavender
-costs 1000 lavender
-multiplies efficiency of bloom by 200%
+	*bush|bushes
+		name:Lavender Bush|Lavender Bushes
+		desc:A full, fragrant bush buzzing with drowsy bees.<//><b>Effect:</b><.>Produces 1 lavender/second.
+		cost:100 lavender
+		on tick:yield 1 lavender
+		unlocked
 
-*upGloves
-named Mossy Gloves
-"Soft, enchanted gloves. Clicking has never felt so nice."
-unlocks at 10000 lavender
-costs 25000 lavender
-multiplies efficiency of bloom by 200%
+	*cat|cats
+		name:Familiar Cat|Familiar Cats
+		desc:A witch's best friend. Naps in the flowerbeds and radiates good vibes.<//><b>Effect:</b><.>Produces 8 lavender/second.
+		cost:1100 lavender
+		on tick:yield 8 lavender
+		req:250 lavender:earned
 
-*upMoonfingers
-named Moonlit Fingertips
-"Your fingertips glow faintly. Blooms yield twice over."
-unlocks at 1000000 lavender
-costs 5000000 lavender
-multiplies efficiency of bloom by 200%
+	*crystalcluster|crystalclusters
+		name:Crystal Cluster|Crystal Clusters
+		desc:Slowly condenses ambient magic into solid crystal.<//><b>Effect:</b><.>Produces 0.5 crystals/second.
+		cost:12000 lavender
+		on tick:yield 0.5 crystals
+		req:3000 lavender:earned
 
-*upSoil
-named Rich Soil
-"Dark, crumbly, perfect. Sprouts grow twice as fast."
-unlocks at 10 sprout
-costs 500 lavender
-multiplies efficiency of sprout by 200%
+	*herbwitch|herbwitches
+		name:Herb Witch|Herb Witches
+		desc:A kindly hedgewitch who tends the garden and mutters to the plants.<//><b>Effect:</b><.>Produces 260 lavender/second.
+		cost:130000 lavender
+		on tick:yield 260 lavender
+		req:40000 lavender:earned
 
-*upPrune
-named Pruning Ritual
-"A little moonlit pruning doubles each bush's yield."
-unlocks at 10 bush
-costs 5000 lavender
-multiplies efficiency of bush by 200%
+	*greenhouse|greenhouses
+		name:Greenhouse|Greenhouses
+		desc:Glass walls thick with condensation and the smell of green, growing things.<//><b>Effect:</b><.>Produces 1,400 lavender/second.
+		cost:1400000 lavender
+		on tick:yield 1400 lavender
+		req:500000 lavender:earned
 
-*upSunbeams
-named Warm Sunbeams
-"Sun-warmed cats are happy cats, and happy cats double their good vibes."
-unlocks at 5 cat
-costs 20000 lavender
-multiplies efficiency of cat by 200%
+	*moonaltar|moonaltars
+		name:Moon Altar|Moon Altars
+		desc:A moonlit shrine that draws stardust down out of the night sky.<//><b>Effect:</b><.>Produces 0.2 stardust/second.
+		cost:40 crystals
+		on tick:yield 0.2 stardust
+		req:15 crystals
 
-*upNaps
-named Endless Naps
-"Well-rested familiars radiate twice the magic."
-unlocks at 25 cat
-costs 500000 lavender
-multiplies efficiency of cat by 200%
+	*toadstoolring|toadstoolrings
+		name:Toadstool Ring|Toadstool Rings
+		desc:A fairy ring of spotted mushrooms. Do not step inside. (Okay, maybe once.)<//><b>Effect:</b><.>Produces 7,800 lavender/second.
+		cost:20000000 lavender
+		on tick:yield 7800 lavender
+		req:6000000 lavender:earned
 
-*upPurr
-named Purr Resonance
-"The collective purring of the coven resonates with the crystals themselves."
-unlocks at 50 cat
-costs 50 crystals
-multiplies efficiency of cat by 200%
+	*grove|groves
+		name:Enchanted Grove|Enchanted Groves
+		desc:An ancient stand of trees where the veil grows thin.<//><b>Effect:</b><.>Produces 44,000 lavender/second.
+		cost:330000000 lavender
+		on tick:yield 44000 lavender
+		req:100000000 lavender:earned
 
-*upCatbond
-named Cat & Crystal Bond
-"Each familiar tunes the crystal clusters a little finer."
-unlocks at 20 cat
-costs 500000 lavender
-multiplies efficiency of crystalcluster by 5% per cat
-
-*upFacets
-named Faceted Growth
-"Better technique doubles crystal formation."
-unlocks at 5 crystalcluster
-costs 100000 lavender
-multiplies efficiency of crystalcluster by 200%
-
-*upGrimoire
-named Grimoire Study
-"Your witches study late into the night. Output doubles."
-unlocks at 10 herbwitch
-costs 3000000 lavender
-multiplies efficiency of herbwitch by 200%
-
-*upGlass
-named Glass & Sunlight
-"Cleaner glass, brighter light, double the harvest."
-unlocks at 10 greenhouse
-costs 30000000 lavender
-multiplies efficiency of greenhouse by 200%
-
-*upFields
-named Lavender Fields Forever
-"All lavender income increased by half again."
-unlocks at 500000 lavender
-costs 2000000 lavender
-multiplies income of lavender by 150%
-
-*upResonance
-named Crystal Resonance
-"All crystal income doubled."
-unlocks at 100 crystals
-costs 200 crystals
-multiplies income of crystals by 200%
-
-*upCosmic
-named Cosmic Blessing
-"The stars smile on your garden. All lavender income tripled."
-unlocks at 10 stardust
-costs 20 stardust
-multiplies income of lavender by 300%
+	*stargarden|stargardens
+		name:Star Garden|Star Gardens
+		desc:A garden that blooms with actual starlight. Impossibly beautiful.<//><b>Effect:</b><.>Produces 3 stardust and 500,000 lavender/second.
+		cost:150 crystals
+		on tick:yield 3 stardust
+		on tick:yield 500000 lavender
+		req:100 crystals
 
 
-Achievements :
+Upgrades
+	*TEMPLATE
+		on click:anim glow
 
-*achFirst
-named Sprouting
-"You grew your very first sprig of lavender."
-unlocks at 1 lavender
+	*greenThumb
+		name:Green Thumb
+		desc:Your touch coaxes twice as much lavender from every bloom.<//><b>Effect:</b><.>lavender/click x2
+		cost:100 lavender
+		passive:multiply lavender yield of bloom by 2
+		req:50 lavender:earned
 
-*achLavK
-named Fragrant
-"1,000 lavender. The whole cottage smells divine."
-unlocks at 1000 lavender
+	*silverShears
+		name:Silver Shears
+		desc:Blessed shears make every snip count double.<//><b>Effect:</b><.>lavender/click x2
+		cost:1000 lavender
+		passive:multiply lavender yield of bloom by 2
+		req:500 lavender:earned
 
-*achBush
-named Hedgewitch
-"Ten bushes. A proper little hedge."
-unlocks at 10 bush
+	*mossyGloves
+		name:Mossy Gloves
+		desc:Soft, enchanted gloves. Clicking has never felt so nice.<//><b>Effect:</b><.>lavender/click x2
+		cost:25000 lavender
+		passive:multiply lavender yield of bloom by 2
+		req:10000 lavender:earned
 
-*achCat
-named Crazy Plant Lady
-"Ten familiars. The council of cats convenes."
-unlocks at 10 cat
+	*moonlitFingertips
+		name:Moonlit Fingertips
+		desc:Your fingertips glow faintly. Blooms yield twice over.<//><b>Effect:</b><.>lavender/click x2
+		cost:5000000 lavender
+		passive:multiply lavender yield of bloom by 2
+		req:1000000 lavender:earned
 
-*achCatlots
-named Cat Sanctuary
-"Fifty familiars. You are outnumbered and at peace with it."
-unlocks at 50 cat
+	*richSoil
+		name:Rich Soil
+		desc:Dark, crumbly, perfect.<//><b>Effect:</b><.>sprout production x2
+		cost:500 lavender
+		passive:multiply yield of sprout by 2
+		req:10 sprouts
 
-*achCrystal
-named Rock Collection
-"Your first crystal hums softly in your palm."
-unlocks at 1 crystals
+	*pruningRitual
+		name:Pruning Ritual
+		desc:A little moonlit pruning goes a long way.<//><b>Effect:</b><.>bush production x2
+		cost:5000 lavender
+		passive:multiply yield of bush by 2
+		req:10 bushes
 
-*achCrystals
-named Geode Hoarder
-"One hundred crystals. Shiny."
-unlocks at 100 crystals
+	*warmSunbeams
+		name:Warm Sunbeams
+		desc:Sun-warmed cats are happy cats.<//><b>Effect:</b><.>familiar production x2
+		cost:20000 lavender
+		passive:multiply yield of cat by 2
+		req:5 cats
 
-*achAltar
-named Moonlit Devotion
-"Five moon altars raised beneath the night sky."
-unlocks at 5 moonaltar
+	*endlessNaps
+		name:Endless Naps
+		desc:Well-rested familiars radiate twice the magic.<//><b>Effect:</b><.>familiar production x2
+		cost:500000 lavender
+		passive:multiply yield of cat by 2
+		req:25 cats
 
-*achStar
-named Made of Starstuff
-"You gathered your first mote of stardust from beyond the veil."
-unlocks at 1 stardust
+	*purrResonance
+		name:Purr Resonance
+		desc:The collective purring of the coven resonates with the crystals themselves.<//><b>Effect:</b><.>familiar production x2
+		cost:50 crystals
+		passive:multiply yield of cat by 2
+		req:50 cats
 
-*achLavM
-named Lavender Baroness
-"One million lavender. The coven prospers."
-unlocks at 1000000 lavender
+	*facetedGrowth
+		name:Faceted Growth
+		desc:Better technique doubles crystal formation.<//><b>Effect:</b><.>crystal cluster production x2
+		cost:100000 lavender
+		passive:multiply yield of crystalcluster by 2
+		req:5 crystalclusters
 
-*achGrove
-named Deep in the Grove
-"You raised an enchanted grove where the veil runs thin."
-unlocks at 1 grove
+	*grimoireStudy
+		name:Grimoire Study
+		desc:Your witches study late into the night.<//><b>Effect:</b><.>herb witch production x2
+		cost:3000000 lavender
+		passive:multiply yield of herbwitch by 2
+		req:10 herbwitches
 
-*achLavB
-named Purple Reign
-"One billion lavender. You ARE the lavender now."
-unlocks at 1000000000 lavender
+	*glassAndSunlight
+		name:Glass & Sunlight
+		desc:Cleaner glass, brighter light, bigger harvest.<//><b>Effect:</b><.>greenhouse production x2
+		cost:30000000 lavender
+		passive:multiply yield of greenhouse by 2
+		req:10 greenhouses
+
+	*lavenderFields
+		name:Lavender Fields Forever
+		desc:The whole garden hums a little louder.<//><b>Effect:</b><.>all lavender production +50%
+		cost:2000000 lavender
+		passive:multiply yield of lavender by 1.5
+		req:500000 lavender:earned
+
+	*crystalResonance
+		name:Crystal Resonance
+		desc:Every crystal sings in harmony.<//><b>Effect:</b><.>all crystal production x2
+		cost:200 crystals
+		passive:multiply yield of crystals by 2
+		req:100 crystals
+
+	*cosmicBlessing
+		name:Cosmic Blessing
+		desc:The stars smile on your garden.<//><b>Effect:</b><.>all lavender production x3
+		cost:20 stardust
+		passive:multiply yield of lavender by 3
+		req:10 stardust
+
+
+Achievements
+	*TEMPLATE
+		on click:anim glow
+
+	*achFirst
+		name:Sprouting
+		desc:Grow your very first sprig of lavender.
+		req:1 lavender
+
+	*achLavK
+		name:Fragrant
+		desc:Have <b>1,000</b> lavender. The whole cottage smells divine.
+		req:1000 lavender
+
+	*achLavM
+		name:Lavender Baroness
+		desc:Have <b>1,000,000</b> lavender. The coven prospers.
+		req:1000000 lavender
+
+	*achLavB
+		name:Purple Reign
+		desc:Have <b>1,000,000,000</b> lavender. You ARE the lavender now.
+		req:1000000000 lavender
+
+	*achClicks
+		name:Green-Fingered
+		desc:Click the bloom <b>100</b> times.
+		req:100 bloom clicks
+
+	*achPs
+		name:In Full Bloom
+		desc:Produce <b>1,000</b> lavender per second.
+		req:1000 lavender per second
+
+	*achBush
+		name:Hedgewitch
+		desc:Have <b>10</b> lavender bushes. A proper little hedge.
+		req:10 bushes
+
+	*achCat
+		name:Crazy Plant Lady
+		desc:Have <b>10</b> familiars. The council of cats convenes.
+		req:10 cats
+
+	*achCatLots
+		name:Cat Sanctuary
+		desc:Have <b>50</b> familiars. You are outnumbered and at peace with it.
+		req:50 cats
+
+	*achCrystal
+		name:Rock Collection
+		desc:Hold your first crystal. It hums softly in your palm.
+		req:1 crystal
+
+	*achCrystals
+		name:Geode Hoarder
+		desc:Have <b>100</b> crystals. Shiny.
+		req:100 crystals
+
+	*achAltar
+		name:Moonlit Devotion
+		desc:Raise <b>5</b> moon altars beneath the night sky.
+		req:5 moonaltars
+
+	*achStar
+		name:Made of Starstuff
+		desc:Gather your first mote of stardust from beyond the veil.
+		req:1 stardust
+
+	*achGrove
+		name:Deep in the Grove
+		desc:Raise an enchanted grove where the veil runs thin.
+		req:1 grove
